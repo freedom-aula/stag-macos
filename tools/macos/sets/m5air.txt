@@ -1,0 +1,46 @@
+# Switches for a 16 GB Apple Silicon MacBook Air (M5), put together from
+# what reached the world and what measured fastest: the 16 GB set's memory
+# rules (#554, #240), the M1 Max measurements in docs/m1-max.md and the
+# switch reports in #662 and #664. A variable already set in the
+# environment wins over its line here.
+#
+# Use it with VICTORY_SET=m5air tools/macos/victory.sh run ...
+
+# Store rewriting and fault tracking, which world runs on main need (README);
+# without them the title hangs at its compute pipeline binding (#662).
+VICTORY_PATCH_MASKED=all
+VICTORY_FAULT_TRACKING=1
+# World loads from a 16 GB Mac outlast the title's hang watchdog (#135).
+VICTORY_NO_HANG_WATCHDOG=1
+# Give host textures up below 15 % free memory, until 20 % is free (#554).
+VICTORY_RAM_LOW=0.15
+VICTORY_RAM_FREE=0.20
+VICTORY_EVICT_HEAP_UAV=1
+VICTORY_SPILL_SHADERS=1
+# D3DMetal's own budget is about four fifths of the Mac's memory, which the
+# title's memory shares into swap; 4 GB for host textures leaves the rest to
+# the title. A bigger budget does not make frames faster (#662).
+VICTORY_GPU_BUDGET_MB=4096
+# Wine's sync objects on Mach semaphores instead of wineserver requests
+# (docs/m1-max.md: wineserver fell from 54-97 % CPU to 7-17 %).
+WINEMSYNC=1
+# The title's queues go to a submit thread, so its own CPU time overlaps
+# host work (docs/m1-max.md, off by default).
+VICTORY_ASYNC_SUBMIT=1
+# Sync the heaps' views while the last host submission still runs: heap
+# slots were about 60 % of a frame's CPU preparation (#657, off by default).
+VICTORY_SYNC_EARLY=1
+# Read the title's physical pages in place instead of copying them into
+# host buffers (#653, off by default; Rosetta and D3DMetal only).
+VICTORY_PHYSICAL_TILES=1
+# Each list asks each table slot its draws read once per submission, not
+# once per draw (#695, off by default).
+VICTORY_SLOT_ONCE=1
+# The ambient stand-in for the probe light the title fills by tracing rays
+# (docs/macos.md): with the ray-tracing builder held back, as main keeps it
+# unless VICTORY_BVH_BUILDER=1, this lights what the sun does not reach and
+# saved about 100 ms a frame on an M1 Max.
+VICTORY_AMBIENT=1
+# The instance lists' pool trap at +0x5149aec, hit in the world (as the
+# m1max set runs it).
+VICTORY_STEP_OVER=pool
