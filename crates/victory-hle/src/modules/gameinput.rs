@@ -552,6 +552,17 @@ impl State {
         let slot = &mut self.slots[index];
         let was = slot.connected;
         slot.connected = value.is_some();
+        if index == FALLBACK && slot.connected && !was {
+            // One line each time the stand-in pad appears, so a player with
+            // no host pad knows what drives it and that keys need focus.
+            tracing::info!(
+                "the keyboard drives the stand-in gamepad while no host pad \
+                 is connected: W/A/S/D move, I/J/K/L camera, Z and C \
+                 triggers, Enter=A, Backspace=B, X, Y, Q and E shoulders, \
+                 arrows d-pad, Esc=Menu, Tab=View, F and H stick presses; \
+                 keys are ignored while the game window has no focus"
+            );
+        }
         if let Some(value) = value
             && (!was || slot.history.back().is_none_or(|r| r.value != value))
         {
