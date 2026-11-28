@@ -548,9 +548,15 @@ fn route(native: IMMDeviceEnumerator, mute: bool) -> IMMDeviceEnumerator {
             .and_then(|devices| devices.GetCount())
     };
     if !mute && active != Ok(0) {
+        tracing::info!("the title uses the host's audio endpoint");
         return native;
     }
-    tracing::info!(mute, "title uses a silent audio endpoint");
+    tracing::warn!(
+        mute,
+        "the host has no active audio endpoint, so the title will play no \
+         sound: check the Mac's sound output and Wine's coreaudio driver, or \
+         force this silence with VICTORY_SILENT_AUDIO=1"
+    );
     SilentEnumerator {
         host: native,
         device: SilentDevice.into(),
