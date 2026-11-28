@@ -126,6 +126,20 @@ secondary display, it leaves the game window hidden. With more than one extra di
 `VICTORY_WINDOW_MAX=WIDTHxHEIGHT`
 can further limit the window size without changing the render target.
 
+### Controlling the game
+
+While no controller is connected the keyboard drives one stand-in gamepad, and
+the game sees the keyboard itself too. **Click the game window once first:
+keys are ignored while it has no focus.** W/A/S/D is the left stick, I/J/K/L
+the right stick (the camera), Z and C the triggers, Enter is A, Backspace is
+B, X and Y are X and Y, Q and E the shoulders, the arrows the d-pad, Esc the
+Menu button and Tab the View button. A controller connected through XInput
+(an Xbox pad over Bluetooth or USB, through Wine) takes over by itself.
+
+The title's "press a button" screen and its menus want pad buttons: Enter is
+A. A complete walkthrough for a 16 GB Mac, including the `m5air` switch set
+and the audio and cache pitfalls, is in [docs/playing.md](docs/playing.md).
+
 ## Running the tests
 
 These commands are useful for anyone who works on the code. The first runs the tests natively on the Mac, and the second runs them as Windows programs on Wine with D3DMetal, which includes the GPU tests.
